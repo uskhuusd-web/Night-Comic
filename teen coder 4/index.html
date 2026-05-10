@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Welcome to Night Comic Shop</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #eef2f7;
+    padding-bottom: 200px; /* Space for cart */
+}
+
+header {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 28px;
+}
+
+h2 {
+    margin-left: 20px;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 15px;
+    padding: 20px;
+}
+
+.comic {
+    background: white;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.comic img {
+    width: 100%;
+    border-radius: 8px;
+    height: 250px;
+    object-fit: cover;
+}
+
+.title {
+    font-size: 15px;
+    margin: 8px 0;
+}
+
+.price {
+    color: green;
+    font-weight: bold;
+}
+
+/* --- CART PANEL --- */
+#cart-panel {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 320px;
+    background: white;
+    border: 2px solid #222;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    z-index: 1000;
+    padding: 15px;
+}
+
+.cart-list {
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding: 5px 0;
+    font-size: 14px;
+}
+
+.remove-btn {
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 2px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* --- CONTACT SECTION --- */
+#contact-section {
+    background: white;
+    margin: 40px 20px;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    max-width: 600px;
+}
+
+#contact-section input, #contact-section textarea {
+    width: 95%;
+    margin: 10px 0;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+</style>
+
+</head>
+<body>
+
+<header>✌️ Night Comic Shop (DC & Marvel & Horror & Adventure)</header>
+
+<!-- DC SECTION -->
+<h2>DC Comics</h2>
+<div class="container">
+    <div class="comic"><img src="img/bat.jpg"><div class="title">Batman</div><div class="price">12000tugrik</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('Batman', 12000)">Buy Now</button></div>
+    <div class="comic"><img src="img/mannn.jpg"><div class="title">Superman</div><div class="price">12000tugrik</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('Superman', 12000)">Buy Now</button></div>
+    <div class="comic"><img src="img/fast.jpg"><div class="title">Flash</div><div class="price">12000tugrik</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('Flash', 12000)">Buy Now</button></div>
+    <div class="comic"><img src="img/joke.jpg"><div class="title">Joker</div><div class="price">12000tugrik</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('Joker', 12000)">Buy Now</button></div>
+    <div class="comic"><img src="img/wom.jpg"><div class="title">Wonder Women</div><div class="price">12000tugrik</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('Wonder Women', 12000)">Buy Now</button></div>
+    <div class="comic"><img src="img/roin.jpg"><div class="title">Robin</div><div class="price">12000tugrik</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('Robin', 12000)">Buy Now</button></div>
+    <div class="comic"><img src="img/wter.jpg"><div class="title">Aqua Man</div><div class="price">12000tugrik</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('Aqua Man', 12000)">Buy Now</button></div>
+    <div class="comic"><img src="img/shazam.jpg"><div class="title">Shazam</div><div class="price">12000tugrik</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('Shazam', 12000)">Buy Now</button></div>
+    <div class="comic"><img src="img/lantern.jpg"><div class="title">Green Lantern</div><div class="price">12000tugrik</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('Green Lantern', 12000)">Buy Now</button></div>
+</div>
+
+<!-- MARVEL SECTION -->
+<h2>Marvel Comics</h2>
+<div class="container">
+    <div class="comic"><img src="img/spidy.jpeg"><div class="title">Spider-Man</div><div class="price">12000tugrik</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('Spider-Man', 12000)">Buy Now</button></div>
+    <div class="comic"><img src="img/comic book.jpeg"><div class="title">Iron Man</div><div class="price">12000tugrik</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('Iron Man', 12000)">Buy Now</button></div>
+    <div class="comic"><img src="img/god.jpg"><div class="title">Thor</div><div class="price">12000tugrik</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('Thor', 12000)">Buy Now</button></div>
+    <div class="comic"><img src="img/cap.avif"><div class="title">Captain Amierca</div><div class="price">12000tugrik</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('Captain America', 12000)">Buy Now</button></div>
+    <div class="comic"><img src="img/russain.jpg"><div class="title">Black Widow</div><div class="price">12000tugrik</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('Black Widow', 12000)">Buy Now</button></div>
+    <div class="comic"><img src="img/nigger.avif"><div class="title">black panther</div><div class="price">12000tugrik</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('Black Panther', 12000)">Buy Now</button></div>
+    <div class="comic"><img src="img/strange guy.jpg"><div class="title">Docter Strange</div><div class="price">12000tugrik</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('Doctor Strange', 12000)">Buy Now</button></div>
+    <div class="comic"><img src="img/hulk.webp"><div class="title">Hulk</div><div class="price">12000tugrik</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('Hulk', 12000)">Buy Now</button></div>
+    <div class="comic"><img src="img/wolf.jpg"><div class="title">Wolfverine</div><div class="price">12000T</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('Wolverine', 12000)">Buy Now</button></div>
+</div>
+
+<!-- HORROR SECTION -->
+<h2>Horror Comic</h2>
+<div class="container">
+    <div class="comic"><img src="img/annoying kid.jpg"><div class="title">Chucky</div><div class="price">12000tugrik</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('Chucky', 12000)">Buy Now</button></div>
+    <div class="comic"><img src="img/clown.jpg"><div class="title">PennyWise</div><div class="price">12000tugrik</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('PennyWise', 12000)">Buy Now</button></div>
+    <div class="comic"><img src="img/jason.webp"><div class="title">Friday the 13th</div><div class="price">12000tugrik</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('Friday the 13th', 12000)">Buy Now</button></div>
+    <div class="comic"><img src="img/conjutig.jpg"><div class="title">Conjuring</div><div class="price">12000tugrik</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('Conjuring', 12000)">Buy Now</button></div>
+    <div class="comic"><img src="img/micheal.jpg"><div class="title">Halloween Last Dance</div><div class="price">12000tugrik</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('Halloween', 12000)">Buy Now</button></div>
+    <div class="comic"><img src="img/ugly texas.jpg"><div class="title">The Texas Chainsaw Massacre</div><div class="price">12000tugrik</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('Texas Chainsaw', 12000)">Buy Now</button></div>
+    <div class="comic"><img src="img/slender man.jpg"><div class="title">Slender Man</div><div class="price">12000tugrik</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('Slender Man', 12000)">Buy Now</button></div>
+    <div class="comic"><img src="img/school.jpg"><div class="title">School Of Screams</div><div class="price">12000tugrik</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('School of Screams', 12000)">Buy Now</button></div>
+    <div class="comic"><img src="img/pretty machine.webp"><div class="title">Pretty hate Machine</div><div class="price">12000tugrik</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('Pretty Hate Machine', 12000)">Buy Now</button></div>
+</div>
+
+<!-- ADVENTURE SECTION -->
+<h2>Adventure Comic</h2>
+<div class="container">
+    <!-- Invincible moved here -->
+    <div class="comic"><img src="img/invincble.jpeg"><div class="title">Invincble</div><div class="price">12000tugrik</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('Invincible', 12000)">Buy Now</button></div>
+    <div class="comic"><img src="img/gravity falls.jpg"><div class="title">Gravity Falls</div><div class="price">12000tugrik</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('Gravity Falls', 12000)">Buy Now</button></div>
+    <div class="comic"><img src="img/iniana jones.webp"><div class="title">indiana Jones</div><div class="price">12000tugrik</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('Indiana Jones', 12000)">Buy Now</button></div>
+    <div class="comic"><img src="img/adventure time.webp"><div class="title">Adventure Time</div><div class="price">12000tugrik</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('Adventure Time', 12000)">Buy Now</button></div>
+    <div class="comic"><img src="img/jurassic park.webp"><div class="title">Jurassic Park</div><div class="price">12000tugrik</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('Jurassic Park', 12000)">Buy Now</button></div>
+    <div class="comic"><img src="img/zone.webp"><div class="title">Adventure Zone</div><div class="price">12000tugrik</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('Adventure Zone', 12000)">Buy Now</button></div>
+    <div class="comic"><img src="img/wakfu.jpg"><div class="title">Wakfu #7</div><div class="price">12000tugrik</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('Wakfu #7', 12000)">Buy Now</button></div>
+    <div class="comic"><img src="img/iron blooded ophans.webp"><div class="title">Iron Blooded Orphans</div><div class="price">12000tugrik</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('Iron Blooded Orphans', 12000)">Buy Now</button></div>
+    <div class="comic"><img src="img/star wars.jpg"><div class="title">Star Wars</div><div class="price">12000tugrik</div><button style="background-color: green; color: white; padding: 10px 20px; border: 1px solid green; cursor:pointer;" onclick="addToCart('Star Wars', 12000)">Buy Now</button></div>
+</div>
+
+<!-- CONTACT SECTION -->
+<div id="contact-section">
+    <h2>Contact Us</h2>
+    <form onsubmit="alert('Thank you! Your message has been sent to our shop email.'); return false;">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email (for us to contact you back)" required>
+        <textarea placeholder="Write your message here..." rows="5" required></textarea>
+        <button type="submit" style="background: #222; color: white; padding: 10px 20px; border: none; cursor: pointer; border-radius: 5px;">Send Email</button>
+    </form>
+</div>
+
+<!-- CART PANEL -->
+<div id="cart-panel">
+    <h3 style="margin-top:0;">🛒 Shop Cart</h3>
+    <div id="cart-list" class="cart-list">
+        <!-- Items go here -->
+    </div>
+    <div style="border-top: 2px solid #222; padding-top: 10px;">
+        <strong>Total: <span id="total-price">0</span> tugrik</strong>
+    </div>
+    <button onclick="checkout()" style="width: 100%; background: blue; color: white; border: none; padding: 10px; margin-top: 10px; cursor:pointer; font-weight:bold; border-radius: 5px;">Check Out</button>
+</div>
+
+<script>
+    let cart = [];
+
+    function addToCart(name, price) {
+        cart.push({ name, price });
+        updateCartDisplay();
+    }
+
+    function removeFromCart(index) {
+        cart.splice(index, 1);
+        updateCartDisplay();
+    }
+
+    function updateCartDisplay() {
+        const cartList = document.getElementById('cart-list');
+        const totalPrice = document.getElementById('total-price');
+        cartList.innerHTML = '';
+        
+        let total = 0;
+        cart.forEach((item, index) => {
+            total += item.price;
+            cartList.innerHTML += `
+                <div class="cart-item">
+                    <span>${item.name}</span>
+                    <span>
+                        ${item.price}₮ 
+                        <button class="remove-btn" onclick="removeFromCart(${index})">X</button>
+                    </span>
+                </div>
+            `;
+        });
+        
+        totalPrice.innerText = total.toLocaleString();
+    }
+
+    function checkout() {
+        if(cart.length === 0) {
+            alert("Your cart is empty!");
+        } else {
+            alert("Proceeding to Checkout! Total: " + document.getElementById('total-price').innerText + " tugrik");
+            cart = [];
+            updateCartDisplay();
+        }
+    }
+</script>
+
+</body>
+</html>
